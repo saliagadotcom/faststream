@@ -205,6 +205,11 @@ To use MQTT with FastStream, please install dependencies:\n
 pip install "faststream[mqtt]"
 """
 
+INSTALL_FASTSTREAM_SQS = """
+To use Amazon SQS with FastStream, please install dependencies:\n
+pip install "faststream[sqs]"
+"""
+
 INSTALL_UVICORN = """
 To run FastStream ASGI App via CLI, please install uvicorn:\n
 pip install uvicorn

@@ -1,0 +1,36 @@
+{
+  "test.fifo:Handle": {
+    "address": "test.fifo",
+    "bindings": {
+      "sqs": {
+        "bindingVersion": "0.3.0",
+        "queue": {
+          "deliveryDelay": 5,
+          "fifoQueue": true,
+          "messageRetentionPeriod": 3600,
+          "name": "test.fifo",
+          "redrivePolicy": {
+            "deadLetterQueue": {
+              "name": "test-dlq.fifo"
+            },
+            "maxReceiveCount": 3
+          },
+          "tags": {
+            "team": "orders"
+          },
+          "visibilityTimeout": 60
+        }
+      }
+    },
+    "messages": {
+      "SubscribeMessage": {
+        "$ref": "#/components/messages/test.fifo:Handle:SubscribeMessage"
+      }
+    },
+    "servers": [
+      {
+        "$ref": "#/servers/development"
+      }
+    ]
+  }
+}

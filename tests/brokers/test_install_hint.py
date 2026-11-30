@@ -10,6 +10,7 @@ BROKERS = (
     pytest.param("nats", "nats", marks=pytest.mark.nats()),
     pytest.param("redis", "redis", marks=pytest.mark.redis()),
     pytest.param("mqtt", "zmqtt", marks=pytest.mark.mqtt()),
+    pytest.param("sqs", "aiobotocore", marks=pytest.mark.sqs()),
 )
 
 

@@ -1,0 +1,22 @@
+from typing import Any
+
+import pytest
+from syrupy.assertion import SnapshotAssertion
+
+from faststream.sqs import SQSBroker
+from tests.asyncapi.base.v3_0_0.publisher import PublisherTestcase
+
+
+@pytest.mark.sqs()
+class TestArguments(PublisherTestcase):
+    broker_class = SQSBroker
+
+    def test_publisher_bindings(self, snapshot_json: SnapshotAssertion) -> None:
+        broker = self.broker_class()
+
+        @broker.publisher("test")
+        async def handle(msg: Any) -> None: ...
+
+        schema = self.get_spec(broker).to_jsonable()
+
+        assert schema == snapshot_json

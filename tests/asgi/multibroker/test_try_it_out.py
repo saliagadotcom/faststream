@@ -20,6 +20,7 @@ from tests.marks import (
     require_mqtt,
     require_nats,
     require_redis,
+    require_sqs,
 )
 
 
@@ -227,6 +228,11 @@ class TestProcessorUnit:
             "faststream.mqtt",
             "MQTTBroker",
             marks=(pytest.mark.mqtt(), require_mqtt),
+        ),
+        pytest.param(
+            "faststream.sqs",
+            "SQSBroker",
+            marks=(pytest.mark.sqs(), require_sqs),
         ),
     ),
 )

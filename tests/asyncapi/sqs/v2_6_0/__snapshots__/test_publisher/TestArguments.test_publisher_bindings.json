@@ -1,0 +1,51 @@
+{
+  "asyncapi": "2.6.0",
+  "channels": {
+    "test:Publisher": {
+      "bindings": {
+        "sqs": {
+          "bindingVersion": "0.3.0",
+          "queue": {
+            "fifoQueue": false,
+            "name": "test"
+          }
+        }
+      },
+      "servers": [
+        "development"
+      ],
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/test:Publisher:Message"
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "test:Publisher:Message": {
+        "correlationId": {
+          "location": "$message.header#/correlation_id"
+        },
+        "payload": {
+          "$ref": "#/components/schemas/test:PublisherPayload"
+        },
+        "title": "test:Publisher:Message"
+      }
+    },
+    "schemas": {
+      "test:PublisherPayload": {}
+    }
+  },
+  "defaultContentType": "application/json",
+  "info": {
+    "title": "FastStream",
+    "version": "0.1.0"
+  },
+  "servers": {
+    "development": {
+      "protocol": "sqs",
+      "url": "https://sqs.amazonaws.com"
+    }
+  }
+}

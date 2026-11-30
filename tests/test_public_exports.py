@@ -17,6 +17,7 @@ OPTIONAL_DEPENDENCIES = {
     "prometheus": ("prometheus-client",),
     "rabbit": ("aio-pika",),
     "redis": ("redis",),
+    "sqs": ("aiobotocore",),
 }
 
 

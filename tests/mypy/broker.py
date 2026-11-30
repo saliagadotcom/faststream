@@ -15,6 +15,7 @@ from faststream.mqtt import MQTTBroker
 from faststream.nats import NatsBroker
 from faststream.rabbit import RabbitBroker
 from faststream.redis import RedisBroker
+from faststream.sqs import SQSBroker
 
 
 def setup_integration(broker: BrokerUsecase[Any, Any] | None = None) -> None: ...
@@ -30,6 +31,7 @@ def check_brokers_are_base_usecases() -> None:
     setup_integration(NatsBroker())
     setup_integration(RedisBroker())
     setup_integration(MQTTBroker())
+    setup_integration(SQSBroker())
 
     setup_any_integration(RabbitBroker())
     setup_any_integration(KafkaBroker())
@@ -37,3 +39,4 @@ def check_brokers_are_base_usecases() -> None:
     setup_any_integration(NatsBroker())
     setup_any_integration(RedisBroker())
     setup_any_integration(MQTTBroker())
+    setup_any_integration(SQSBroker())
