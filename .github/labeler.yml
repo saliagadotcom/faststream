@@ -50,6 +50,12 @@ MQTT:
       - faststream/mqtt/**
       - docs/docs/en/mqtt/**
 
+SQS:
+  - changed-files:
+    - any-glob-to-any-file:
+      - faststream/sqs/**
+      - docs/docs/en/sqs/**
+
 Observability:
   - changed-files:
     - any-glob-to-any-file:

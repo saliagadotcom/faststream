@@ -83,6 +83,13 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  moto:
+    image: motoserver/moto:5.2.5
+    ports:
+      - "4566:5000"
+    security_opt:
+      - no-new-privileges:true
+
   faststream:
     build: .
     volumes:
