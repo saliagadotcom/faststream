@@ -150,6 +150,13 @@ search:
     - [Security Configuration](redis/security.md)
     - [How-To](howto/redis/index.md)
 	- [Message Format](redis/message_format.md)
+- [SQS](sqs/index.md)
+    - [Queues](sqs/queues.md)
+    - [Consuming](sqs/consuming.md)
+    - [Publishing](sqs/publishing.md)
+    - [Message object](sqs/message.md)
+    - [Acknowledgement](sqs/ack.md)
+    - [FIFO queues](sqs/fifo.md)
 - [Reference - Code API](api/index.md)
 {public_api}
 {api}
